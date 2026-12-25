@@ -10,7 +10,11 @@ export interface DeduceResult {
 type Orient = "row" | "col";
 
 function orientLabel(orient: Orient, i: number): string {
-  return `${orient === "row" ? "Row" : "Column"} ${i + 1}`;
+  return `${orient === "row" ? "Rij" : "Kolom"} ${i + 1}`;
+}
+
+function plural(value: 0 | 1): string {
+  return value === 0 ? "nullen" : "enen";
 }
 
 // Apply human-style logical rules repeatedly until no rule fires. Each of the
@@ -65,7 +69,7 @@ export function deduce(input: Grid): DeduceResult {
             const v = (1 - a) as 0 | 1;
             if (
               set(rr, cc, v, "avoid-triple", orient,
-                `${label}: two ${a}s at positions ${k + 1}–${k + 2} force a ${v} at position ${k + 3} to avoid three in a row.`)
+                `${label}: op plek ${k + 1} en ${k + 2} staan twee ${plural(a)}. Op plek ${k + 3} moet dus een ${v} staan, anders staan er drie op een rij.`)
             ) changed = true;
           }
           // Pair on the right forces the cell before it.
@@ -74,7 +78,7 @@ export function deduce(input: Grid): DeduceResult {
             const v = (1 - b) as 0 | 1;
             if (
               set(rr, cc, v, "avoid-triple", orient,
-                `${label}: two ${b}s at positions ${k + 2}–${k + 3} force a ${v} at position ${k + 1} to avoid three in a row.`)
+                `${label}: op plek ${k + 2} en ${k + 3} staan twee ${plural(b)}. Op plek ${k + 1} moet dus een ${v} staan, anders staan er drie op een rij.`)
             ) changed = true;
           }
           // Equal ends around a gap force the middle to the opposite value.
@@ -83,7 +87,7 @@ export function deduce(input: Grid): DeduceResult {
             const v = (1 - a) as 0 | 1;
             if (
               set(rr, cc, v, "sandwich", orient,
-                `${label}: a ${a} at positions ${k + 1} and ${k + 3} forces a ${v} between them at position ${k + 2}.`)
+                `${label}: op plek ${k + 1} en ${k + 3} staat een ${a}. Daartussen, op plek ${k + 2}, moet dus een ${v} staan.`)
             ) changed = true;
           }
         }
@@ -102,7 +106,7 @@ export function deduce(input: Grid): DeduceResult {
               const [rr, cc] = coords[k];
               if (
                 set(rr, cc, 1, "quota", orient,
-                  `${label} already has its ${half} zeros, so every remaining cell must be 1.`)
+                  `${label} heeft al ${half} nullen. In de andere vakjes moet dus een 1 staan.`)
               ) changed = true;
             }
           }
@@ -112,7 +116,7 @@ export function deduce(input: Grid): DeduceResult {
               const [rr, cc] = coords[k];
               if (
                 set(rr, cc, 0, "quota", orient,
-                  `${label} already has its ${half} ones, so every remaining cell must be 0.`)
+                  `${label} heeft al ${half} enen. In de andere vakjes moet dus een 0 staan.`)
               ) changed = true;
             }
           }

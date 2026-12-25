@@ -24,11 +24,11 @@ export default function GridSizeSelector({ value, onChange }: GridSizeSelectorPr
     }
     const n = Number(raw);
     if (!Number.isInteger(n)) {
-      setError("Enter a whole number.");
+      setError("Vul een heel getal in.");
       return;
     }
     if (!isValidSize(n)) {
-      setError(`Size must be an even number from 4 to ${MAX_SIZE}.`);
+      setError(`Kies een even getal van 4 tot en met ${MAX_SIZE}.`);
       return;
     }
     setError(null);
@@ -37,8 +37,8 @@ export default function GridSizeSelector({ value, onChange }: GridSizeSelectorPr
 
   return (
     <div className="flex flex-col gap-3">
-      <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-        Grid size
+      <label className="text-sm font-medium text-zinc-700">
+        Formaat
       </label>
       <div className="flex flex-wrap gap-2">
         {PRESETS.map((n) => {
@@ -57,7 +57,7 @@ export default function GridSizeSelector({ value, onChange }: GridSizeSelectorPr
                 "min-w-16 rounded-lg border px-4 py-2 text-sm font-medium transition-colors " +
                 (active
                   ? "border-indigo-500 bg-indigo-500 text-white shadow-sm"
-                  : "border-zinc-300 bg-white text-zinc-700 hover:border-indigo-400 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-indigo-500")
+                  : "border-zinc-300 bg-white text-zinc-700 hover:border-indigo-400")
               }
             >
               {n}×{n}
@@ -68,24 +68,24 @@ export default function GridSizeSelector({ value, onChange }: GridSizeSelectorPr
 
       <div className="flex flex-col gap-1">
         <div className="flex items-center gap-2">
-          <span className="text-sm text-zinc-500 dark:text-zinc-400">Custom:</span>
+          <span className="text-sm text-zinc-500">Ander formaat:</span>
           <input
             type="number"
             inputMode="numeric"
             min={4}
             max={MAX_SIZE}
             step={2}
-            placeholder="e.g. 4"
+            placeholder="bijv. 4"
             value={custom}
             onChange={(e) => applyCustom(e.target.value)}
             aria-invalid={error !== null}
             className={
-              "w-28 rounded-lg border bg-white px-3 py-1.5 text-sm text-zinc-900 outline-none transition-colors focus:border-indigo-500 dark:bg-zinc-900 dark:text-zinc-100 " +
+              "w-28 rounded-lg border bg-white px-3 py-1.5 text-sm text-zinc-900 outline-none transition-colors focus:border-indigo-500 " +
               (error
                 ? "border-red-400 focus:border-red-500"
                 : !isPreset && custom
                   ? "border-indigo-500"
-                  : "border-zinc-300 dark:border-zinc-700")
+                  : "border-zinc-300")
             }
           />
         </div>

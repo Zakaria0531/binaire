@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Binary Puzzle Solver",
-  description: "Read, review, and solve Takuzu / Binairo puzzles from a photo — all in your browser.",
+  title: "Binaire puzzel oplossen",
+  description: "Lees een binaire puzzel van een foto, controleer hem en los hem op. Alles gebeurt in je browser.",
 };
 
 export default function RootLayout({
@@ -24,7 +24,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="nl"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>

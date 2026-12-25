@@ -11,17 +11,17 @@ interface SolutionStepperProps {
 }
 
 const RULE_LABELS: Record<StepRule, string> = {
-  "avoid-triple": "Avoid triple",
-  sandwich: "Sandwich",
-  quota: "Row/column quota",
-  search: "Search",
+  "avoid-triple": "Geen drie op een rij",
+  sandwich: "Ertussen",
+  quota: "Genoeg nullen of enen",
+  search: "Uitgeprobeerd",
 };
 
 const RULE_TONE: Record<StepRule, string> = {
-  "avoid-triple": "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300",
-  sandwich: "bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300",
-  quota: "bg-violet-100 text-violet-800 dark:bg-violet-950/60 dark:text-violet-300",
-  search: "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300",
+  "avoid-triple": "bg-emerald-100 text-emerald-800",
+  sandwich: "bg-sky-100 text-sky-800",
+  quota: "bg-violet-100 text-violet-800",
+  search: "bg-amber-100 text-amber-800",
 };
 
 export default function SolutionStepper({ baseGrid, steps }: SolutionStepperProps) {
@@ -48,14 +48,14 @@ export default function SolutionStepper({ baseGrid, steps }: SolutionStepperProp
 
         <div className="flex w-full flex-col gap-3">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-              Step {cursor} of {steps.length}
+            <span className="text-sm font-medium text-zinc-700">
+              Stap {cursor} van {steps.length}
             </span>
             <div className="flex gap-1">
-              <StepBtn label="⏮" title="First" onClick={() => setCursor(0)} disabled={cursor === 0} />
-              <StepBtn label="‹" title="Previous" onClick={() => setCursor((c) => Math.max(0, c - 1))} disabled={cursor === 0} />
-              <StepBtn label="›" title="Next" onClick={() => setCursor((c) => Math.min(steps.length, c + 1))} disabled={cursor === steps.length} />
-              <StepBtn label="⏭" title="Last" onClick={() => setCursor(steps.length)} disabled={cursor === steps.length} />
+              <StepBtn label="⏮" title="Eerste stap" onClick={() => setCursor(0)} disabled={cursor === 0} />
+              <StepBtn label="‹" title="Vorige stap" onClick={() => setCursor((c) => Math.max(0, c - 1))} disabled={cursor === 0} />
+              <StepBtn label="›" title="Volgende stap" onClick={() => setCursor((c) => Math.min(steps.length, c + 1))} disabled={cursor === steps.length} />
+              <StepBtn label="⏭" title="Laatste stap" onClick={() => setCursor(steps.length)} disabled={cursor === steps.length} />
             </div>
           </div>
 
@@ -66,25 +66,25 @@ export default function SolutionStepper({ baseGrid, steps }: SolutionStepperProp
             value={cursor}
             onChange={(e) => setCursor(Number(e.target.value))}
             className="w-full accent-indigo-600"
-            aria-label="Solution step"
+            aria-label="Stap van de oplossing"
           />
 
-          <div className="min-h-24 rounded-lg border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-900/50">
+          <div className="min-h-24 rounded-lg border border-zinc-200 bg-zinc-50 p-3">
             {currentStep ? (
               <div className="flex flex-col gap-2">
                 <div className="flex items-center gap-2">
                   <span className={"rounded-full px-2 py-0.5 text-xs font-semibold " + RULE_TONE[currentStep.rule]}>
                     {RULE_LABELS[currentStep.rule]}
                   </span>
-                  <span className="text-xs text-zinc-500 dark:text-zinc-400">
-                    r{currentStep.row + 1}, c{currentStep.col + 1} → {currentStep.value}
+                  <span className="text-xs text-zinc-500">
+                    rij {currentStep.row + 1}, kolom {currentStep.col + 1} → {currentStep.value}
                   </span>
                 </div>
-                <p className="text-sm text-zinc-700 dark:text-zinc-300">{currentStep.detail}</p>
+                <p className="text-sm text-zinc-700">{currentStep.detail}</p>
               </div>
             ) : (
-              <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                The starting grid, before any moves. Step forward to watch it solve.
+              <p className="text-sm text-zinc-500">
+                Dit is de puzzel zoals je begint. Ga naar de volgende stap om de oplossing te zien.
               </p>
             )}
           </div>
@@ -111,7 +111,7 @@ function StepBtn({
       title={title}
       onClick={onClick}
       disabled={disabled}
-      className="flex h-8 w-8 items-center justify-center rounded-md border border-zinc-300 bg-white text-zinc-700 transition-colors hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+      className="flex h-8 w-8 items-center justify-center rounded-md border border-zinc-300 bg-white text-zinc-700 transition-colors hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-40"
     >
       {label}
     </button>

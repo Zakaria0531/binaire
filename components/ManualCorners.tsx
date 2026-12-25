@@ -12,7 +12,7 @@ interface ManualCornersProps {
   onCancel?: () => void;
 }
 
-const LABELS = ["Top-left", "Top-right", "Bottom-right", "Bottom-left"];
+const LABELS = ["Linksboven", "Rechtsboven", "Rechtsonder", "Linksonder"];
 
 // A draggable four-corner tool used when auto-detection fails. Corners are held
 // as normalized [0,1] coordinates so they survive image rescaling, and are
@@ -54,10 +54,10 @@ export default function ManualCorners({ image, n, initial, onConfirm, onCancel }
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-xs text-zinc-500 dark:text-zinc-400">
-        Auto-detection didn&apos;t find a {n}×{n} grid. If that size is wrong,
-        cancel and pick another. Otherwise drag the four handles to the corners
-        of the puzzle, then continue.
+      <p className="text-xs text-zinc-500">
+        De app vond geen puzzel van {n}×{n}. Klopt het formaat niet? Klik op
+        Annuleren en kies een ander formaat. Sleep anders de vier punten naar de
+        hoeken van de puzzel.
       </p>
 
       <div
@@ -65,7 +65,7 @@ export default function ManualCorners({ image, n, initial, onConfirm, onCancel }
         className="relative mx-auto w-full max-w-md touch-none select-none overflow-hidden rounded-lg"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={image.src} alt="Uploaded puzzle" className="block w-full" draggable={false} />
+        <img src={image.src} alt="Je foto" className="block w-full" draggable={false} />
 
         <svg
           viewBox="0 0 100 100"
@@ -101,9 +101,9 @@ export default function ManualCorners({ image, n, initial, onConfirm, onCancel }
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+            className="rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-100"
           >
-            Cancel
+            Annuleren
           </button>
         )}
         <button
@@ -115,7 +115,7 @@ export default function ManualCorners({ image, n, initial, onConfirm, onCancel }
           }
           className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500"
         >
-          Use these corners
+          Deze hoeken gebruiken
         </button>
       </div>
     </div>

@@ -1,6 +1,6 @@
 # Binaire
 
-Binaire is a web app that reads a binary puzzle from a photo and solves it. Other names for this puzzle are Takuzu and Binairo. All the work happens in the browser, and the photo stays on your device.
+Binaire is a web app that reads a binary puzzle from a photo and solves it. Other names for this puzzle are Takuzu and Binairo. The text in the app is in Dutch. All the work happens in the browser, and the photo stays on your device.
 
 ## How to use it
 
@@ -9,7 +9,7 @@ Binaire is a web app that reads a binary puzzle from a photo and solves it. Othe
 3. If the app does not find the grid, drag the four handles to its corners.
 4. Click one cell that shows a 0 and one cell that shows a 1. The app compares all other cells with these two.
 5. Compare the result with your photo. Click a cell to correct it.
-6. Click Solve, then go through the solution step by step.
+6. Click Oplossen (Dutch for "solve"), then go through the solution step by step.
 
 The app tells you when a puzzle has no solution or more than one solution. The usual cause is a cell that the app read incorrectly.
 

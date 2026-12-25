@@ -29,19 +29,19 @@ export default function SolvePage() {
 
   if (!grid) {
     return (
-      <div className="flex flex-1 items-center justify-center bg-zinc-50 px-4 dark:bg-black">
+      <div className="flex flex-1 items-center justify-center bg-zinc-50 px-4">
         <div className="max-w-md text-center">
-          <h1 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
-            No puzzle to solve yet
+          <h1 className="text-lg font-semibold text-zinc-900">
+            Nog geen puzzel
           </h1>
-          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-            Upload a photo of a binary puzzle to get started.
+          <p className="mt-2 text-sm text-zinc-600">
+            Upload eerst een foto van een binaire puzzel.
           </p>
           <Link
             href="/"
             className="mt-4 inline-block rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500"
           >
-            ← Upload a puzzle
+            ← Foto uploaden
           </Link>
         </div>
       </div>
@@ -51,22 +51,22 @@ export default function SolvePage() {
   const outcome = solved?.result.outcome;
 
   return (
-    <div className="flex flex-1 flex-col items-center bg-zinc-50 px-4 py-10 dark:bg-black">
+    <div className="flex flex-1 flex-col items-center bg-zinc-50 px-4 py-10">
       <main className="w-full max-w-3xl">
         <header className="mb-6 flex items-center justify-between">
-          <h1 className="text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-2xl">
-            Review &amp; solve
+          <h1 className="text-xl font-semibold tracking-tight text-zinc-900 sm:text-2xl">
+            Controleren en oplossen
           </h1>
-          <Link href="/" className="text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400">
-            ← New puzzle
+          <Link href="/" className="text-sm font-medium text-indigo-600 hover:underline">
+            ← Nieuwe puzzel
           </Link>
         </header>
 
         {!solved && (
-          <section className="flex flex-col items-center gap-5 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">
-              Check the reading against your photo. Click any cell to cycle it
-              through <span className="font-mono">·</span> → 0 → 1. When it matches, solve.
+          <section className="flex flex-col items-center gap-5 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
+            <p className="text-sm text-zinc-600">
+              Vergelijk de puzzel met je foto. Klopt een vakje niet? Klik erop om
+              te wisselen: <span className="font-mono">·</span> → 0 → 1. Klopt alles, klik dan op Oplossen.
             </p>
             <GridEditor grid={grid} onChange={setGrid} />
             <button
@@ -74,7 +74,7 @@ export default function SolvePage() {
               onClick={() => setSolved({ result: solve(grid), submitted: grid.map((r) => r.slice()) })}
               className="rounded-lg bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-500"
             >
-              Solve
+              Oplossen
             </button>
           </section>
         )}
@@ -84,15 +84,15 @@ export default function SolvePage() {
             <OutcomeBanner outcome={outcome!} />
 
             {outcome === "unique" && (
-              <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
+              <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
                 <SolutionStepper baseGrid={solved.submitted} steps={solved.result.steps} />
               </div>
             )}
 
             {outcome !== "unique" && (
-              <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
-                <p className="mb-3 text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                  Your grid as entered:
+              <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
+                <p className="mb-3 text-sm font-medium text-zinc-700">
+                  Jouw ingevulde puzzel:
                 </p>
                 <GridEditor grid={solved.submitted} />
               </div>
@@ -102,9 +102,9 @@ export default function SolvePage() {
               <button
                 type="button"
                 onClick={() => setSolved(null)}
-                className="rounded-lg border border-zinc-300 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                className="rounded-lg border border-zinc-300 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-700 transition-colors hover:bg-zinc-100"
               >
-                ← Edit the grid
+                ← Puzzel aanpassen
               </button>
             </div>
           </section>
@@ -117,24 +117,24 @@ export default function SolvePage() {
 function OutcomeBanner({ outcome }: { outcome: SolveResult["outcome"] }) {
   const config = {
     unique: {
-      tone: "border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200",
-      title: "Solved — unique solution",
-      body: "Step through the moves below to see exactly how it resolves.",
+      tone: "border-emerald-300 bg-emerald-50 text-emerald-900",
+      title: "Opgelost",
+      body: "Er is precies één oplossing. Bekijk hieronder stap voor stap hoe je er komt.",
     },
     multiple: {
-      tone: "border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200",
-      title: "Multiple solutions",
-      body: "A valid binary puzzle has exactly one solution, so this usually means a cell was misread. Go back and correct the grid against your photo.",
+      tone: "border-amber-300 bg-amber-50 text-amber-900",
+      title: "Meerdere oplossingen",
+      body: "Een goede binaire puzzel heeft precies één oplossing. Waarschijnlijk is een vakje verkeerd gelezen. Ga terug en vergelijk de puzzel met je foto.",
     },
     unsolvable: {
-      tone: "border-red-300 bg-red-50 text-red-900 dark:border-red-800 dark:bg-red-950/40 dark:text-red-200",
-      title: "No solution",
-      body: "The grid as entered breaks the rules and can't be completed. Check for a misread digit and try again.",
+      tone: "border-red-300 bg-red-50 text-red-900",
+      title: "Geen oplossing",
+      body: "Met deze cijfers is de puzzel niet op te lossen. Waarschijnlijk is een cijfer verkeerd gelezen. Ga terug en vergelijk de puzzel met je foto.",
     },
     undecided: {
-      tone: "border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200",
-      title: "Could not decide",
-      body: "The solver ran out of time on this grid. This usually means a digit was misread or missed. Go back and compare the grid with your photo.",
+      tone: "border-amber-300 bg-amber-50 text-amber-900",
+      title: "Niet gelukt",
+      body: "Het oplossen duurde te lang. Waarschijnlijk is een cijfer verkeerd gelezen of gemist. Ga terug en vergelijk de puzzel met je foto.",
     },
   }[outcome];
 
