@@ -26,8 +26,9 @@ export interface Step {
   detail: string;
 }
 
-// The three terminal outcomes of a solve attempt.
-export type SolveOutcome = "unique" | "multiple" | "unsolvable";
+// The outcomes of a solve attempt. "undecided" means that the search ran out of
+// time.
+export type SolveOutcome = "unique" | "multiple" | "unsolvable" | "undecided";
 
 export interface SolveResult {
   outcome: SolveOutcome;
@@ -36,9 +37,12 @@ export interface SolveResult {
   steps: Step[];
 }
 
+// The largest grid size that the app accepts.
+export const MAX_SIZE = 14;
+
 // Allowed grid sizes must be even (binary puzzle constraint).
 export function isValidSize(n: number): boolean {
-  return Number.isInteger(n) && n >= 4 && n % 2 === 0;
+  return Number.isInteger(n) && n >= 4 && n <= MAX_SIZE && n % 2 === 0;
 }
 
 // Create an empty N x N grid.

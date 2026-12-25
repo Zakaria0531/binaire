@@ -131,6 +131,11 @@ function OutcomeBanner({ outcome }: { outcome: SolveResult["outcome"] }) {
       title: "No solution",
       body: "The grid as entered breaks the rules and can't be completed. Check for a misread digit and try again.",
     },
+    undecided: {
+      tone: "border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200",
+      title: "Could not decide",
+      body: "The solver ran out of time on this grid. This usually means a digit was misread or missed. Go back and compare the grid with your photo.",
+    },
   }[outcome];
 
   return (

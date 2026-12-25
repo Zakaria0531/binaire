@@ -5,6 +5,7 @@ import type { Corner, Quad } from "@/lib/cv/detectGrid";
 
 interface ManualCornersProps {
   image: HTMLImageElement;
+  n: number;
   // Initial corners in source-image pixel coordinates.
   initial: Quad;
   onConfirm: (corners: Quad) => void;
@@ -16,7 +17,7 @@ const LABELS = ["Top-left", "Top-right", "Bottom-right", "Bottom-left"];
 // A draggable four-corner tool used when auto-detection fails. Corners are held
 // as normalized [0,1] coordinates so they survive image rescaling, and are
 // converted back to source-image pixels on confirm.
-export default function ManualCorners({ image, initial, onConfirm, onCancel }: ManualCornersProps) {
+export default function ManualCorners({ image, n, initial, onConfirm, onCancel }: ManualCornersProps) {
   const nw = image.naturalWidth || image.width;
   const nh = image.naturalHeight || image.height;
 
@@ -49,13 +50,14 @@ export default function ManualCorners({ image, initial, onConfirm, onCancel }: M
     };
   }, [onPointerMove, onPointerUp]);
 
-  const polygon = norm.map((p) => `${p.x * 100}%,${p.y * 100}%`).join(" ");
+  const polygon = norm.map((p) => `${p.x * 100},${p.y * 100}`).join(" ");
 
   return (
     <div className="flex flex-col gap-3">
       <p className="text-xs text-zinc-500 dark:text-zinc-400">
-        Auto-detection didn&apos;t find the grid. Drag the four handles to the
-        corners of the puzzle, then continue.
+        Auto-detection didn&apos;t find a {n}×{n} grid. If that size is wrong,
+        cancel and pick another. Otherwise drag the four handles to the corners
+        of the puzzle, then continue.
       </p>
 
       <div
@@ -65,11 +67,16 @@ export default function ManualCorners({ image, initial, onConfirm, onCancel }: M
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={image.src} alt="Uploaded puzzle" className="block w-full" draggable={false} />
 
-        <svg className="pointer-events-none absolute inset-0 h-full w-full">
+        <svg
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+        >
           <polygon
             points={polygon}
             className="fill-indigo-500/20 stroke-indigo-500"
             strokeWidth={2}
+            vectorEffect="non-scaling-stroke"
           />
         </svg>
 
@@ -78,6 +85,7 @@ export default function ManualCorners({ image, initial, onConfirm, onCancel }: M
             key={i}
             type="button"
             title={LABELS[i]}
+            aria-label={LABELS[i]}
             onPointerDown={(e) => {
               e.preventDefault();
               dragging.current = i;
