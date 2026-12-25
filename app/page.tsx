@@ -158,6 +158,7 @@ export default function Home() {
           {phase === "manual" && image && (
             <ManualCorners
               image={image}
+              n={size}
               initial={defaultQuad(image.naturalWidth, image.naturalHeight)}
               onConfirm={handleManualConfirm}
               onCancel={reset}

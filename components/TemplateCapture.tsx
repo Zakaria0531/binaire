@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import type { CellSample, Templates } from "@/lib/cv/classifyCells";
+import { isBlank, type CellSample, type Templates } from "@/lib/cv/classifyCells";
 
 interface TemplateCaptureProps {
   // The perspective-corrected square grid.
   canvas: HTMLCanvasElement;
   n: number;
   samples: CellSample[];
-  onReady: (templates: Templates, picks: { zero: number; one: number }) => void;
+  onReady: (templates: Templates) => void;
 }
 
 type Slot = "zero" | "one";
@@ -20,13 +20,14 @@ export default function TemplateCapture({ canvas, n, samples, onReady }: Templat
   const [active, setActive] = useState<Slot>("zero");
   const [zeroIndex, setZeroIndex] = useState<number | null>(null);
   const [oneIndex, setOneIndex] = useState<number | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (zeroIndex !== null && oneIndex !== null) {
       const zero = samples[zeroIndex]?.features;
       const one = samples[oneIndex]?.features;
       if (zero && one) {
-        onReady({ zero, one }, { zero: zeroIndex, one: oneIndex });
+        onReady({ zero, one });
       }
     }
     // onReady is expected to be stable; we intentionally react to picks only.
@@ -34,6 +35,15 @@ export default function TemplateCapture({ canvas, n, samples, onReady }: Templat
   }, [zeroIndex, oneIndex, samples]);
 
   function pick(index: number) {
+    if (isBlank(samples[index])) {
+      setError("That cell looks empty. Click a cell with a digit in it.");
+      return;
+    }
+    if (index === (active === "zero" ? oneIndex : zeroIndex)) {
+      setError("That cell is already your other example. Pick a different one.");
+      return;
+    }
+    setError(null);
     if (active === "zero") {
       setZeroIndex(index);
       if (oneIndex === null) setActive("one");
@@ -81,6 +91,27 @@ export default function TemplateCapture({ canvas, n, samples, onReady }: Templat
           );
         })}
       </div>
+
+      {(zeroIndex === null) !== (oneIndex === null) && (
+        <button
+          type="button"
+          onClick={() =>
+            onReady({
+              zero: zeroIndex === null ? null : samples[zeroIndex].features,
+              one: oneIndex === null ? null : samples[oneIndex].features,
+            })
+          }
+          className="self-start text-xs font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+        >
+          This puzzle shows no {zeroIndex === null ? "0" : "1"}
+        </button>
+      )}
+
+      {error && (
+        <p className="text-xs text-red-500" role="alert">
+          {error}
+        </p>
+      )}
 
       <div className="relative mx-auto w-full max-w-md select-none">
         {/* eslint-disable-next-line @next/next/no-img-element */}

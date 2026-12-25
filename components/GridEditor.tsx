@@ -62,7 +62,7 @@ export default function GridEditor({ grid, onChange, highlight, baseGrid }: Grid
               type="button"
               onClick={() => cycle(r, c)}
               aria-label={`Row ${r + 1}, column ${c + 1}: ${value === null ? "empty" : value}`}
-              className={base + tone + ring + interactive}
+              className={base + tone + " " + ring + interactive}
             >
               {content}
             </button>
@@ -70,7 +70,7 @@ export default function GridEditor({ grid, onChange, highlight, baseGrid }: Grid
             <div
               key={`${r}-${c}`}
               role="gridcell"
-              className={base + tone + ring}
+              className={base + tone + " " + ring}
             >
               {content}
             </div>

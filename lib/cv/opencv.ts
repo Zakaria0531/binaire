@@ -43,6 +43,7 @@ export interface OpenCV {
   Mat: MatConstructor;
   MatVector: { new (): MatVector };
   Size: { new (width: number, height: number): Size };
+  Scalar: { new (...values: number[]): number[] };
   Rect: { new (x: number, y: number, width: number, height: number): Rect };
 
   imread(source: HTMLImageElement | HTMLCanvasElement | string): Mat;
@@ -76,6 +77,17 @@ export interface OpenCV {
     C: number,
   ): void;
   dilate(src: Mat, dst: Mat, kernel: Mat): void;
+  resize(src: Mat, dst: Mat, dsize: Size, fx: number, fy: number, interpolation: number): void;
+  copyMakeBorder(
+    src: Mat,
+    dst: Mat,
+    top: number,
+    bottom: number,
+    left: number,
+    right: number,
+    borderType: number,
+    value: number[],
+  ): void;
 
   findContours(
     image: Mat,
@@ -104,6 +116,10 @@ export interface OpenCV {
   THRESH_BINARY_INV: number;
   THRESH_OTSU: number;
   ADAPTIVE_THRESH_GAUSSIAN_C: number;
+  ADAPTIVE_THRESH_MEAN_C: number;
+  INTER_AREA: number;
+  INTER_LINEAR: number;
+  BORDER_CONSTANT: number;
   CV_8UC1: number;
   CV_32FC2: number;
 }

@@ -1,15 +1,10 @@
 import assert from "node:assert";
-import { emptyGrid, type Grid } from "./types";
+import { test } from "node:test";
+import { emptyGrid, isValidSize, type Grid } from "./types";
 import { deduce } from "./deduce";
 import { countSolutions } from "./backtrack";
 import { solve } from "./solve";
-
-let passed = 0;
-function test(name: string, fn: () => void) {
-  fn();
-  passed++;
-  console.log(`  ok  ${name}`);
-}
+import { parseGrid } from "@/lib/cv/testGrid";
 
 // --- Independent strict validator: verifies a grid is a genuine solution. ---
 function isFullyValidSolution(grid: Grid): boolean {
@@ -148,4 +143,62 @@ test("both row and column directions are applied", () => {
   assert.ok(steps.some((s) => s.direction === "col"));
 });
 
-console.log(`\n${passed} solver tests passed.`);
+// Real 12x12 puzzle that needs more than the three deduction rules at a glance.
+test("solves a published 12x12 puzzle to a valid unique solution", () => {
+  const puzzle = parseGrid(`
+    ..0...0.11.. 0......1...0 .11..1..0.1. ...00....1..
+    0......0..1. .....01..... 0.01.....11. ........0..1
+    00.1...1.... ..11....0..1 1.....1.00.. 1.1..0....0.
+  `);
+  const res = solve(puzzle);
+  assert.strictEqual(res.outcome, "unique");
+  assert.ok(isFullyValidSolution(res.grid));
+  puzzle.forEach((row, r) => row.forEach((v, c) => v !== null && assert.strictEqual(res.grid[r][c], v)));
+});
+
+// Grids that used to run for a minute or more, which froze the page: nearly
+// empty ones, and a 20x20 puzzle with one misread digit. The app stops at 14x14,
+// so the last one is a stress test.
+const HARD_GRIDS = {
+  "sparse 12x12": `
+    ...........1 ..........1. ............ ............ ............ ............
+    ............ ............ ............ ............ .....0...... 0.1.........`,
+  "sparse 14x14": `
+    ......0....... 1..0..0....... ......1..1.... ....0..0...... ..............
+    .........0.... .............1 .....00....... ........0..... ....1..0...1..
+    ...0.......... .............. 10.....0.1...0 .......1....00`,
+  "misread 20x20": `
+    0...1..0101......... 0...........0.0..... ...1..1..1.011.0.10. 1.0.1......1.....110
+    .10.1...0.10...11... 0.1...1...1.....1... .0........0.0......0 1....1...1..1.......
+    ..1..1....010..00.0. 1..10.......00....10 0.1....1.0...1.....1 ............1....10.
+    ........0......0.1.. 0.......11...1....0. 01..0..0............ .....1.1.........1..
+    ...11...0.0.1...10.1 .1.0.1.......1..1.0. ...1....0..........0 001.001101........1.`,
+};
+
+for (const [name, text] of Object.entries(HARD_GRIDS)) {
+  test(`a ${name} grid gets an answer within the time limit`, () => {
+    const start = performance.now();
+    const { outcome } = solve(parseGrid(text), 1000);
+    assert.strictEqual(outcome, "multiple");
+    assert.ok(performance.now() - start < 2500);
+  });
+}
+
+test("accepts even sizes from 4 to 14 only", () => {
+  const sizes = Array.from({ length: 30 }, (_, n) => n).filter(isValidSize);
+  assert.deepStrictEqual(sizes, [4, 6, 8, 10, 12, 14]);
+});
+
+test("a search that runs out of time says so", () => {
+  assert.strictEqual(solve(emptyGrid(20), -1).outcome, "undecided");
+});
+
+test("counts every solution of an empty 4x4 grid", () => {
+  // Compared with a plain check of all 65,536 grids.
+  let expected = 0;
+  for (let bits = 0; bits < 65536; bits++) {
+    const g = emptyGrid(4).map((row, r) => row.map((_, c): 0 | 1 => ((bits >> (r * 4 + c)) & 1 ? 1 : 0)));
+    if (isFullyValidSolution(g)) expected++;
+  }
+  assert.strictEqual(countSolutions(emptyGrid(4), Infinity).count, expected);
+});

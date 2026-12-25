@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { isValidSize } from "@/lib/solver/types";
+import { isValidSize, MAX_SIZE } from "@/lib/solver/types";
 
 const PRESETS = [6, 8, 10, 12, 14];
 
@@ -28,7 +28,7 @@ export default function GridSizeSelector({ value, onChange }: GridSizeSelectorPr
       return;
     }
     if (!isValidSize(n)) {
-      setError("Size must be an even number of at least 4.");
+      setError(`Size must be an even number from 4 to ${MAX_SIZE}.`);
       return;
     }
     setError(null);
@@ -73,8 +73,9 @@ export default function GridSizeSelector({ value, onChange }: GridSizeSelectorPr
             type="number"
             inputMode="numeric"
             min={4}
+            max={MAX_SIZE}
             step={2}
-            placeholder="e.g. 16"
+            placeholder="e.g. 4"
             value={custom}
             onChange={(e) => applyCustom(e.target.value)}
             aria-invalid={error !== null}

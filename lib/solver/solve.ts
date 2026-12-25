@@ -2,15 +2,23 @@ import type { Grid, SolveResult, Step } from "./types";
 import { deduce } from "./deduce";
 import { countSolutions } from "./backtrack";
 
+// The search blocks the page, so it must give up at some point. Real puzzles
+// take far less; only a large grid with misread or missing digits gets here.
+const MAX_SOLVE_MS = 3000;
+
 // Orchestrate the two-stage solve: logical deduction first, then a backtracking
 // search for whatever remains. The search also counts a second solution so we
 // can distinguish a unique solution from an ambiguous grid (which usually means
 // the extraction misread a cell) and from an unsolvable one.
-export function solve(input: Grid): SolveResult {
+export function solve(input: Grid, maxMs = MAX_SOLVE_MS): SolveResult {
   const n = input.length;
   const { grid: deduced, steps } = deduce(input);
 
-  const { count, solution } = countSolutions(deduced, 2);
+  const { count, solution, complete } = countSolutions(deduced, 2, maxMs);
+
+  if (!complete) {
+    return { outcome: "undecided", grid: deduced, steps };
+  }
 
   if (count === 0) {
     return { outcome: "unsolvable", grid: deduced, steps };
