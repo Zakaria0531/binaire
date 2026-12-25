@@ -36,11 +36,11 @@ export default function TemplateCapture({ canvas, n, samples, onReady }: Templat
 
   function pick(index: number) {
     if (isBlank(samples[index])) {
-      setError("That cell looks empty. Click a cell with a digit in it.");
+      setError("Dit vakje lijkt leeg. Klik op een vakje met een cijfer.");
       return;
     }
     if (index === (active === "zero" ? oneIndex : zeroIndex)) {
-      setError("That cell is already your other example. Pick a different one.");
+      setError("Dit vakje is al je andere voorbeeld. Kies een ander vakje.");
       return;
     }
     setError(null);
@@ -56,13 +56,13 @@ export default function TemplateCapture({ canvas, n, samples, onReady }: Templat
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-          Teach the reader your digits
+        <p className="text-sm font-medium text-zinc-700">
+          Wijs een 0 en een 1 aan
         </p>
-        <p className="text-xs text-zinc-500 dark:text-zinc-400">
-          Click one cell you know shows a <strong>0</strong>, and one you know
-          shows a <strong>1</strong>. These become the reference for reading the
-          rest of the grid.
+        <p className="text-xs text-zinc-500">
+          Klik op een vakje met een <strong>0</strong> en daarna op een vakje met
+          een <strong>1</strong>. Met deze voorbeelden leest de app de rest van de
+          puzzel.
         </p>
       </div>
 
@@ -79,13 +79,13 @@ export default function TemplateCapture({ canvas, n, samples, onReady }: Templat
               className={
                 "flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition-colors " +
                 (isActive
-                  ? "border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300"
-                  : "border-zinc-300 bg-white text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200")
+                  ? "border-indigo-500 bg-indigo-50 text-indigo-700"
+                  : "border-zinc-300 bg-white text-zinc-700")
               }
             >
               <span className="font-mono text-base">{label}</span>
-              <span className="text-xs text-zinc-500 dark:text-zinc-400">
-                {idx === null ? "not set" : `cell ${idx}`}
+              <span className="text-xs text-zinc-500">
+                {idx === null ? "kies een vakje" : `rij ${samples[idx].row + 1}, kolom ${samples[idx].col + 1}`}
               </span>
             </button>
           );
@@ -101,9 +101,9 @@ export default function TemplateCapture({ canvas, n, samples, onReady }: Templat
               one: oneIndex === null ? null : samples[oneIndex].features,
             })
           }
-          className="self-start text-xs font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+          className="self-start text-xs font-medium text-indigo-600 hover:underline"
         >
-          This puzzle shows no {zeroIndex === null ? "0" : "1"}
+          Er staat geen {zeroIndex === null ? "0" : "1"} in deze puzzel
         </button>
       )}
 
@@ -117,7 +117,7 @@ export default function TemplateCapture({ canvas, n, samples, onReady }: Templat
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={imageUrl}
-          alt="Perspective-corrected puzzle grid"
+          alt="De rechtgezette puzzel"
           className="block w-full rounded-lg"
         />
         <div
@@ -135,7 +135,7 @@ export default function TemplateCapture({ canvas, n, samples, onReady }: Templat
                 key={s.index}
                 type="button"
                 onClick={() => pick(s.index)}
-                aria-label={`Cell row ${s.row + 1}, column ${s.col + 1}`}
+                aria-label={`Vakje rij ${s.row + 1}, kolom ${s.col + 1}`}
                 className={
                   "flex items-center justify-center border border-transparent transition-colors hover:bg-indigo-400/30 " +
                   (isZero

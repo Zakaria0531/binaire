@@ -32,10 +32,10 @@ export default function GridEditor({ grid, onChange, highlight, baseGrid }: Grid
 
   return (
     <div
-      className="grid w-full max-w-md gap-px rounded-lg bg-zinc-300 p-px dark:bg-zinc-700"
+      className="grid w-full max-w-md gap-px rounded-lg bg-zinc-300 p-px"
       style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}
       role="grid"
-      aria-label={`${n} by ${n} binary puzzle grid`}
+      aria-label={`Binaire puzzel van ${n} bij ${n}`}
     >
       {grid.map((row, r) =>
         row.map((value, c) => {
@@ -45,14 +45,14 @@ export default function GridEditor({ grid, onChange, highlight, baseGrid }: Grid
           const base =
             "flex aspect-square items-center justify-center font-mono text-sm sm:text-base font-semibold transition-colors ";
           const tone = solverFilled
-            ? "bg-indigo-50 text-indigo-600 dark:bg-indigo-950/50 dark:text-indigo-300"
+            ? "bg-indigo-50 text-indigo-600"
             : value === null
-              ? "bg-white text-zinc-300 dark:bg-zinc-950 dark:text-zinc-700"
-              : "bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100";
+              ? "bg-white text-zinc-300"
+              : "bg-white text-zinc-900";
           const ring = isHighlighted
             ? "outline outline-2 outline-amber-400 z-10 "
             : "";
-          const interactive = editable ? "cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-900 " : "";
+          const interactive = editable ? "cursor-pointer hover:bg-zinc-100 " : "";
 
           const content = value === null ? (editable ? "·" : "") : value;
 
@@ -61,7 +61,7 @@ export default function GridEditor({ grid, onChange, highlight, baseGrid }: Grid
               key={`${r}-${c}`}
               type="button"
               onClick={() => cycle(r, c)}
-              aria-label={`Row ${r + 1}, column ${c + 1}: ${value === null ? "empty" : value}`}
+              aria-label={`Rij ${r + 1}, kolom ${c + 1}: ${value === null ? "leeg" : value}`}
               className={base + tone + " " + ring + interactive}
             >
               {content}

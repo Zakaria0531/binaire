@@ -41,7 +41,7 @@ export function solve(input: Grid, maxMs = MAX_SOLVE_MS): SolveResult {
           col: c,
           value,
           rule: "search",
-          detail: `Search: no direct deduction remained here, so the solver tried values and confirmed ${value} as the only one consistent with a unique solution.`,
+          detail: `Met de gewone regels kom je hier niet verder. De app heeft beide cijfers geprobeerd en alleen met een ${value} is de puzzel op te lossen.`,
         });
       }
     }

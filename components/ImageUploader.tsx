@@ -19,7 +19,7 @@ export default function ImageUploader({ onImageSelected, previewUrl }: ImageUplo
   const loadFile = useCallback(
     (file: File) => {
       if (!ACCEPTED.includes(file.type)) {
-        setError("Please choose an image file (PNG, JPG, WEBP, …).");
+        setError("Kies een afbeelding (PNG, JPG, WEBP, GIF of BMP).");
         return;
       }
       setError(null);
@@ -28,7 +28,7 @@ export default function ImageUploader({ onImageSelected, previewUrl }: ImageUplo
       img.onload = () => onImageSelected(img, url);
       img.onerror = () => {
         URL.revokeObjectURL(url);
-        setError("That image could not be loaded.");
+        setError("Deze afbeelding kon niet worden geopend.");
       };
       img.src = url;
     },
@@ -66,20 +66,20 @@ export default function ImageUploader({ onImageSelected, previewUrl }: ImageUplo
         className={
           "relative flex min-h-56 cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden rounded-xl border-2 border-dashed p-6 text-center transition-colors " +
           (dragging
-            ? "border-indigo-500 bg-indigo-50 dark:bg-indigo-950/30"
-            : "border-zinc-300 bg-zinc-50 hover:border-indigo-400 dark:border-zinc-700 dark:bg-zinc-900/50 dark:hover:border-indigo-500")
+            ? "border-indigo-500 bg-indigo-50"
+            : "border-zinc-300 bg-zinc-50 hover:border-indigo-400")
         }
       >
         {previewUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={previewUrl}
-            alt="Uploaded puzzle preview"
+            alt="Voorbeeld van je foto"
             className="max-h-72 w-auto rounded-lg object-contain shadow-sm"
           />
         ) : (
           <>
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-100 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-400">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-100 text-indigo-600">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
@@ -93,11 +93,11 @@ export default function ImageUploader({ onImageSelected, previewUrl }: ImageUplo
               </svg>
             </div>
             <div>
-              <p className="text-sm font-medium text-zinc-700 dark:text-zinc-200">
-                Drop a puzzle photo here, or click to browse
+              <p className="text-sm font-medium text-zinc-700">
+                Sleep een foto hierheen of klik om er een te kiezen
               </p>
-              <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-                A clear, straight-on shot works best.
+              <p className="mt-1 text-xs text-zinc-500">
+                Een scherpe foto recht van boven werkt het best.
               </p>
             </div>
           </>
@@ -119,9 +119,9 @@ export default function ImageUploader({ onImageSelected, previewUrl }: ImageUplo
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="self-start text-xs font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+          className="self-start text-xs font-medium text-indigo-600 hover:underline"
         >
-          Choose a different image
+          Andere foto kiezen
         </button>
       )}
       {error && <p className="text-xs text-red-500">{error}</p>}

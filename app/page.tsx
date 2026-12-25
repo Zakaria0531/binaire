@@ -54,7 +54,7 @@ export default function Home() {
         setPhase("manual");
       }
     } catch {
-      setError("Could not load the vision engine. Check your connection and retry.");
+      setError("De beeldherkenning kon niet laden. Controleer je internetverbinding en probeer het opnieuw.");
       setPhase("input");
     }
   }
@@ -67,7 +67,7 @@ export default function Home() {
       const result = await warpWithCorners(image, corners, size);
       enterCapture(result);
     } catch {
-      setError("Something went wrong warping the grid. Please retry.");
+      setError("Er ging iets mis bij het rechtzetten van de puzzel. Probeer het opnieuw.");
       setPhase("manual");
     }
   }
@@ -87,19 +87,25 @@ export default function Home() {
   }
 
   return (
-    <div className="flex flex-1 flex-col items-center bg-zinc-50 px-4 py-12 dark:bg-black sm:py-16">
+    <div className="flex flex-1 flex-col items-center bg-zinc-50 px-4 py-12 sm:py-16">
       <main className="w-full max-w-2xl">
         <header className="mb-8">
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-3xl">
-            Binary Puzzle Solver
+          <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl">
+            Binaire puzzel oplossen
           </h1>
-          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-            Upload a photo of a Takuzu / Binairo puzzle, pick its size, and let the
-            app read, review, and solve it — entirely in your browser.
+          <p className="mt-2 text-sm text-zinc-600">
+            Upload een foto van een binaire puzzel en kies het formaat. De app
+            leest de puzzel en lost hem op. Je foto blijft op je eigen apparaat.
           </p>
         </header>
 
-        <div className="flex flex-col gap-8 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
+        <div className="flex flex-col gap-8 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
+          {error && (
+            <p className="text-sm text-red-500" role="alert">
+              {error}
+            </p>
+          )}
+
           {phase === "input" && (
             <>
               <section>
@@ -107,8 +113,8 @@ export default function Home() {
               </section>
 
               <section className="flex flex-col gap-2">
-                <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                  Puzzle photo
+                <span className="text-sm font-medium text-zinc-700">
+                  Foto van de puzzel
                 </span>
                 <ImageUploader
                   previewUrl={previewUrl}
@@ -119,15 +125,9 @@ export default function Home() {
                 />
               </section>
 
-              {error && (
-                <p className="text-sm text-red-500" role="alert">
-                  {error}
-                </p>
-              )}
-
-              <div className="flex items-center justify-between border-t border-zinc-100 pt-4 dark:border-zinc-800">
-                <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                  Solving a {size}×{size} grid.
+              <div className="flex items-center justify-between border-t border-zinc-100 pt-4">
+                <p className="text-xs text-zinc-500">
+                  Gekozen formaat: {size}×{size}
                 </p>
                 <button
                   type="button"
@@ -137,10 +137,10 @@ export default function Home() {
                     "rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors " +
                     (image
                       ? "bg-indigo-600 text-white hover:bg-indigo-500"
-                      : "cursor-not-allowed bg-zinc-200 text-zinc-400 dark:bg-zinc-800 dark:text-zinc-600")
+                      : "cursor-not-allowed bg-zinc-200 text-zinc-400")
                   }
                 >
-                  Detect grid →
+                  Puzzel zoeken →
                 </button>
               </div>
             </>
@@ -149,8 +149,8 @@ export default function Home() {
           {phase === "working" && (
             <div className="flex flex-col items-center gap-3 py-10">
               <div className="h-8 w-8 animate-spin rounded-full border-2 border-zinc-300 border-t-indigo-600" />
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                Loading the vision engine and reading the grid…
+              <p className="text-sm text-zinc-600">
+                De app leest je foto…
               </p>
             </div>
           )}
@@ -176,9 +176,9 @@ export default function Home() {
               <button
                 type="button"
                 onClick={reset}
-                className="self-start text-xs font-medium text-zinc-500 hover:underline dark:text-zinc-400"
+                className="self-start text-xs font-medium text-zinc-500 hover:underline"
               >
-                ← Start over
+                ← Opnieuw beginnen
               </button>
             </div>
           )}
